@@ -1,6 +1,6 @@
 let isEnabled = true;
 let currentMode = 'habit';
-const API_KEY = "YOUR_GOOGLE_API_KEY";
+const geminiApiKey = "YOUR_GOOGLE_API_KEY";
 
 browser.storage.local.get(['isEnabled', 'currentMode'], (result) => {
     isEnabled = result.isEnabled !== undefined ? result.isEnabled : true;
