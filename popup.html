@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 320px;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin: 0;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        .toggle-label {
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .toggle-switch.active {
+            background: #4CAF50;
+        }
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(26px);
+        }
+        .mode-selector {
+            margin-bottom: 20px;
+        }
+        .mode-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .mode-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .mode-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .mode-btn.active {
+            background: #4CAF50;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+        }
+        .status {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 10px;
+            padding: 8px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .status.success {
+            background: rgba(76, 175, 80, 0.2);
+        }
+        .status.error {
+            background: rgba(244, 67, 54, 0.2);
+        }
+        .shortcut-info {
+            text-align: center;
+            font-size: 11px;
+            opacity: 0.8;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🧠 Smart Input Assistant Pro</h1>
+    </div>
+    <div class="toggle-container">
+        <span class="toggle-label">Extension Status</span>
+        <div class="toggle-switch" id="toggleSwitch">
+            <div class="toggle-slider"></div>
+        </div>
+    </div>
+    <div class="mode-selector">
+        <label class="mode-label">Mode Selection</label>
+        <div class="mode-buttons">
+            <button class="mode-btn" data-mode="habit">Habit Mode</button>
+            <button class="mode-btn" data-mode="advanced">Advanced Mode</button>
+        </div>
+    </div>
+    <div class="status" id="status" style="display: none;"></div>
+    <div class="shortcut-info">
+        💡 Use <strong>Ctrl+Shift+I</strong> to toggle the extension
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>
